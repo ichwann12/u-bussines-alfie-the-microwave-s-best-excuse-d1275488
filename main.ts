@@ -10,8 +10,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const LINE =
-  "The magnetron called in sick, but the turntable never misses a shift.";
+const LINE = (
+  "The magnetron called in sick, but the turntable never misses a shift."
+)
+  .replace(/\s+/g, " ")
+  .trim(); // one line, one sentence: collapse any stray whitespace.
 
 function outputDir(): string {
   // The grader's bot directory is read-only: prefer the output directory
